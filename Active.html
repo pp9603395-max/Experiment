@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: chartreuse;
+            font-family: sans-serif;
+            margin: 0;
+        }
+
+        .custom-carousel-container {
+            max-width: 1000px;
+            margin: 10px auto;
+            border: 5px solid white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .carousel-item {
+            height: 450px;
+        }
+
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            padding: 15px;
+            background-size: 50% 50%;
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            padding: 15px;
+            bottom: 30px;
+        }
+
+        .carousel-caption h5 {
+            color: #7fff00;
+            font-weight: bold;
+        }
+
+        /* Fixed the indicator button styling */
+        .carousel-indicators [button], 
+        .carousel-indicators button {
+            background-color: #ff5722;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: none;
+        }
+
+        footer {
+            background-color: blueviolet;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        ul {
+            color: black; /* Changed from lightblue for better visibility on green */
+            font-weight: bold;
+        }
+        /* Custom Hover Effect for Navigation Links */
+        .bg-black a:hover {
+            color: #4ade80 !important;   /* Changes text to Emerald Green on hover */
+            text-decoration: underline !important; /* Adds underline back during hover for accessibility */
+            transition: 0.3s ease-in-out; /* Smooth color transition */
+        }
+        
+    </style>
+</head>
+<body>
+
+    <header class="container mt-3">
+        <h1>Active</h1>
+        <p>Computer Science Engineering</p>
+    </header>
+
+    <div class="container mt-4">
+        
+        <hr>
+        
+        <div class="bg-black text-center p-2 mb-4 rounded">
+            <a href="tailwind.html" class="text-primary mx-2 text-decoration-none">Tailwind</a>
+            <a href="bootstrap.html" class="text-primary mx-2 text-decoration-none">Bootstrap</a>
+            <a href="#" class="text-white mx-2 text-decoration-none">Active</a>
+            <a href="link.html" class="text-primary mx-2 text-decoration-none">Link</a>
+            <a href="Disabled.html" class="text-Primary mx-2 text-decoration-none">Disabled</a>
+        </div>
+
+        <div id="myCarousel" class="carousel slide custom-carousel-container" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1000" class="d-block w-100" alt="HTML">
+                    <div class="carousel-caption">
+                        <h5>HTML & CSS</h5>
+                        <p>Mastering the structure of the web.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?q=80&w=1000" class="d-block w-100" alt="JS">
+                    <div class="carousel-caption">
+                        <h5>JavaScript</h5>
+                        <p>Adding interactivity and logic.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?q=80&w=1000" class="d-block w-100" alt="Bootstrap">
+                    <div class="carousel-caption">
+                        <h5>Bootstrap 5</h5>
+                        <p>Building responsive sites fast.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+
+        <main class="mt-5">
+            <section>
+                <h1>Languages</h1>
+                <ul>
+                    <li>HTML</li>
+                    <li>JAVA</li>
+                    <li>JavaScript</li>
+                    <li>React</li>
+                    <li>Pokemon</li>
+                </ul>
+                <section aria-labelledby="mediatitle">
+                <h2 id="mediatitle">Embedded Media:</h2>
+                <article?>
+                    <h2>Images of Languages</h2>
+                    <figure>
+                        <img src="https://imgs.search.brave.com/alfFp6jDd7Z-U1YdDR64a_cLtxIDUbEYtuOVYmeHVmQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTMw/MDg4ODU0Ni92ZWN0/b3IvaHRtbDUtY3Nz/My1hbmQtamF2YXNj/cmlwdC1wcm9ncmFt/LWljb25zLW9uLXRy/YW5zcGFyZW50LWJh/Y2tncm91bmQuanBn/P3M9NjEyeDYxMiZ3/PTAmaz0yMCZjPUZD/UXpKQnJkWXZiWXBE/VXBuenBoVm9QWWVO/UF8zQ3piQ2YxX1p0/QjluR2s9"  height="300" width="300"
+                        alt="languages of Web development project">
+                    </figure>
+                </article>
+            </section>
+        </main>
+    </div> 
+    <footer>
+        <p>Made with &#10084; for Prathamesh</p>
+        <p>
+            References:
+            <a href="https://getbootstrap.com/docs/5.3/components/carousel/#how-it-works">Source 1</a>
+            <a href="https://search.brave.com/images?q=Html++css+javascript+image">Source 2</a> 
+        </p>
+    </footer>
+      
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

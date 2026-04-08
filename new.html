@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5</title>
+    <style>
+        body{
+            font-family: 'Times New Roman', Times, serif;
+            font-size: large;
+            font-weight: 100;
+            background-color:yellowgreen;
+            margin: 12px;
+            line-height: 1.2;
+        }
+        header, footer{
+            padding: 16px;
+            text-align: center;
+            color:red;
+        }
+        main{
+           max-width: 1000px;
+           /*it is outside the html elements*/
+           margin: auto;
+           /*area inside the html elements*/
+           padding: 60px;
+           background-color: white;
+           box-sizing: border-box;
+        }
+        button:focus a::focus ,input:focus, textarea:focus{
+            outline:10px solid #f39c12; /*visible focus*/
+        }
+        figure{
+            margin: 20px;
+            text-align:center;
+        }
+        nav{
+            background-color:aqua;
+            padding:12px;
+        }
+        nav a{
+            margin-left: 12px;
+            text-decoration:none;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+    <h1>My name is Prathamesh</h1>
+    <h2>My hobbies is playing </h2>
+    <p>Rajarambapu Institute of Technology</p>
+    </header>
+    <hr>
+        <nav>
+            <a href="index.html">Home</a>  
+            <a href="about.html">About Us</a>  
+            <a href="contact.html">Contact Us</a>  
+            <a href="tailwind.html">Tailwind CSS</a>
+        </nav> 
+    <hr>
+    <main>
+     <!-- Sign Up -->
+        <section aria-labelledby="formTitle">
+            <h2 id="formTitle">Sign Up</h2>
+
+            <form>
+                <label for="email">Email</label>
+                <input id="email" type="text" required aria-describedby="mailHint">
+                <p id="emailHint" class="Hint">we will not share email</p>
+                
+                <label for="password">password</label>
+                <input id="password" text="Number" required aria-labelledby="passwordHint">
+                <p id="passwordHint" class="Hint">please enter correct password</p>
+                <button type="submit">Submit</button>
+            </form>
+
+        </section>
+       
+           <hr>
+              <h1>BREAKING NEWS </h1>
+             <h2>Petrol Price Increased</h2>
+              <!-- paragraph tag -->
+               <p>Petrol Price Increased by 5$</p>
+              <!-- Horizontal line -->
+           <hr/>
+             <h3>Grocery list </h3>
+                <!-- unorderd list -->
+             <ul>
+               <!-- list item -->
+               <li>Rice</li>
+               <li>Milk</li>
+               <li>Mangoes</li>
+             </ul>
+             <!-- orderded list -->
+             <ol>
+               <li>Wake up</li>
+               <li>Brush</li>
+               <li>Attend class</li> 
+             </ol>
+           <hr>
+              <!-- Accessible Media -->
+             <section aria-labelledby="mediatitle">
+              <h2 id="mediatitle">Embedded Media</h2>
+          <article>
+                <h3>image with alt text</h3>
+                    <figure>
+         
+                     <!-- links and images -->
+                     <!-- link     like a railway ticket  when you click -->
+                       <Img src="https://imgs.search.brave.com/1cydOwS4YkZJ_l3wTwxQ0m5oOzmglu6rG3tx3rTqhmo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jZG4u/ZWxlYXJuaW5naW5k/dXN0cnkuY29tL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDE3LzA3/L3RvcC10aXBzLWlt/cHJvdmUtb25saW5l/LWNvbGxhYm9yYXRp/b24tZWxlYXJuaW5n/LXByb2plY3RzLmpw/Zw",height="100",width="100"
+                            alt="Students collaborating on Web development project">
+                        <figcaption>Figure:Students working together in web project</figcaption>
+                   </figure>
+          </article>
+     </section>
+   </main>
+    <footer>
+    <p>&copy;CS242-WD</p>
+   </footer>
+</body>
+</html>

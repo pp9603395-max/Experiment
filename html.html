@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>html</title>
+    <style>
+        .p-10:hover {
+            transform: translateY(-10px);
+            transition: 0.3s;
+        }
+
+        .py-2:hover {
+            transform: translateY(-10px);
+            transition: 0.3s;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            background-color: #333;
+            padding: 10px;
+        }
+
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            /* Hides the menu */
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            list-style: none;
+            padding: 0;
+        }
+
+        .dropdown-content li a {
+            color: black;
+            padding: 12px 16px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown:hover .dropbtn {
+            background-color: #555;
+        }
+
+        .dropdown:hover .arrow {
+            display: inline-block;
+            transform: rotate(180deg);
+            /* Flips the arrow up */
+        }
+
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+
+        p {
+            margin: 20px;
+        }
+
+        main {
+            max-width: 1000px;
+            /*it is outside the html elements*/
+            margin: auto;
+            /*area inside the html elements*/
+            padding: 20px;
+            background-color: white;
+            box-sizing: border-box;
+        }
+
+        .feature-list {
+            margin-bottom: 20px;
+            background-color: blueviolet;
+        }
+
+        h2 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        code {
+            background-color: red;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #d63384;
+        }
+
+        p {
+            background-color: #d63384;
+        }
+
+        .main-heading {
+            font-weight: 900;
+            /* Use 900 for extra bold, or 'bold' for standard */
+            font-size: 28px;
+            color: #222;
+            text-transform: uppercase;
+            /* Optional: makes it look more like a title */
+        }
+
+        .slider-wrapper {
+            text-align: center;
+            margin-top50px;
+            padding-top: 30px;
+        }
+
+        .comparison-container {
+            position: relative;
+            width: 600px;
+            height: 350px;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .after-image-box {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            /* Start half-way */
+            height: 100%;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .comparison-container img {
+            width: 600px;
+            height: 350px;
+            display: block;
+            object-fit: cover;
+            pointer-events: none;
+            /* Prevents dragging the image itself */
+        }
+
+        .slider-handle{
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: red;
+            cursor: ew-resize;
+            z-index: 5;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 pt-32">
+    <header class="fixed w-full z-20 top-0 start-0 shadow-md">
+        <nav class="bg-blue-700 border-gray-200 dark:bg-gray-900">
+            <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
+                <a href="#" class="flex items-center space-x-3">
+                    <img src="https://flowbite.com/docs/images/logo.svg" class="h-8" alt="Flowbite Logo" />
+                    <span class="self-center text-2xl font-semibold whitespace-nowrap text-white">Flowbite</span>
+                </a>
+                <div class="flex items-center space-x-6">
+                    <a href="signup.html" class="text-sm font-medium text-white hover:underline">Login</a>
+                </div>
+            </div>
+        </nav>
+        <nav class="bg-gray-100 border-y border-gray-200">
+            <div class="max-w-screen-xl px-4 py-3 mx-auto">
+                <ul class="flex flex-row font-medium mt-0 space-x-8 text-sm">
+                    <li class="dropdown">
+                        <a href="index.html" class="dropbtn">
+                            Home <span class="arrow">&#9662;</span>
+                        </a>
+                        <ul class="dropdown-content">
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="new.html">New</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="bootstrap.html" class="dropbtn">
+                            BootStrap <span class="arrow">&#9662;</span>
+                        </a>
+                        <ul class="dropdown-content">
+                            <li><a href="active.html">Active</a></li>
+                            <li><a href="link.html">Link</a></li>
+                            <li><a href="Disabled.html">Disabled</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="tailwind.html" class="text-gray-900 hover:text-blue-600">Tailwind CSS</a></li>
+                    <li><a href="teams.html" class="text-gray-900 hover:text-blue-600">Team</a></li>
+                    <li><a href="features.html" class="text-gray-900 hover:text-blue-600">Features</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+
+            <div class="slider-wrapper">
+                <h2 class="text-xl font-bold mb-4">Before / After Image Comparison</h2>
+                <div class="comparison-container">
+                    <img src="https://picsum.photos/600/350?image=1069" alt="Before">
+
+                    <div class="after-image-box">
+                        <img src="https://picsum.photos/600/350?image=1025" alt="After">
+                    </div>
+
+                    <div class="slider-handle"></div>
+                </div>
+            </div>
+
+            <h1 class="main heading">HTML Information</h1><br>
+            <p>
+                HTML (HyperText Markup Language) is the standard markup language for creating and structuring
+                web pages. It defines the content and layout of web content using a system of tags and
+                elements to mark up text, images, links, forms, and other components.
+            </p>
+            <br>
+
+            <h5>Evolution:</h5>
+            <ul1>
+                <li>First developed by Tim Berners-Lee in 1991.</li>
+                <li>Standardized by the W3C and now maintained as a Living Standard by the WHATWG.</li>
+                <li>HTML5, finalized in 2014, is the current standard, enabling rich web applications without plugins.
+                </li>
+            </ul1>
+            <br>
+
+            <h2>Core Functionality:</h2>
+            <div class="feature-list">
+                <strong> Structure and Semantics:</strong><br>HTML provides the skeleton of a webpage, defining elements
+                like:
+                <ul2>
+                    <li> headings (<code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>)</li>
+                    <li>paragraphs (<code>&lt;p&gt;</code>)</li>
+                    <li>lists (<code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, and <code>&lt;li&gt;</code>)</li>
+                    <li>sections (<code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;main&gt;</code>,
+                        <code>&lt;section&gt;</code>, and <code>&lt;div&gt;</code>)
+                    </li>
+                </ul2>
+            </div>
+
+            <div class="feature-list">
+                <strong>Content Display:</strong><br>Web browsers interpret HTML tags to render content visually. For
+                example,
+                <code>&lt;img&gt;</code> embeds an image, while <code>&lt;a&gt;</code> (Link) creates a hyperlink.
+            </div>
+
+            <div class="feature-list">
+                <strong>Document Structure:</strong><br>Every HTML document starts with a
+                <code>&lt;!DOCTYPE html&gt;</code> declaration, followed by <code>&lt;html&gt;</code>,
+                <code>&lt;head&gt;</code>, and <code>&lt;body&gt;</code> tags.
+                The <code>&lt;head&gt;</code> contains metadata (like the page title), while the
+                <code>&lt;body&gt;</code> contains the visible content.
+            </div>
+
+            <h3>Key Feature:</h3>
+            <div class="feature-list">
+                <strong>Tags and Elements:</strong><br>HTML uses tags e.g, <code>&lt;p&gt;</code>,
+                <code>&lt;/p&gt;</code> to wrap content.
+                The opening tag starts an element, and the closing tag ends it. Some tags, like <code>&lt;img&gt;</code>
+                or <code>&lt;br&gt;</code> are self-closing (void elements).
+            </div>
+
+            <div class="feature-list">
+                <strong>Attributes:</strong><br>Provide additional information about elements (e.g., src in
+                <code>&lt;img src&gt;</code> specifies the image file path).
+            </div>
+
+            <div class="feature-list">
+                <strong>HTML5:</strong><br>The latest version (HTML Living Standard) includes native support for
+                multimedia (<code>&lt;audio&gt</code>, <code>&lt;video&gt</code>), graphics
+                (<code>&lt;canvas&gt;</code>), semantic elements, and APIs for interactive features like geolocation and
+                offline storage.
+            </div>
+
+            <h4>How It Works:</h4>
+            <ul3>
+                <li>html files are saved with .html and .htm extension.</li>
+                <li>When a user visits a webpage, the browser downloads the HTML file and renders it based on the tags
+                    and structure defined.</li>
+                <li>HTML is not a programming language but a markup language—it describes content, not logic. It works
+                    with CSS (for styling) and JavaScript (for interactivity) to create dynamic, modern websites.</li>
+            </ul3>
+
+        </section>
+
+    </main>
+    <script>
+        $(document).ready(function () {
+            let dragging = false;
+
+            // Start dragging when clicking the red line
+            $(".slider-handle").mousedown(function (e) {
+                dragging = true;
+                e.preventDefault(); // Prevent text selection
+            });
+
+            // Stop dragging anywhere on the document
+            $(document).mouseup(function () {
+                dragging = false;
+            });
+
+            // Move logic
+            $(document).mousemove(function (e) {
+                if (dragging) {
+                    let container = $(".comparison-container");
+                    let containerOffset = container.offset().left;
+                    let containerWidth = container.width();
+                    
+                    // Calculate relative mouse position
+                    let position = e.pageX - containerOffset;
+
+                    // Boundaries: Don't go outside the box
+                    if (position < 0) position = 0;
+                    if (position > containerWidth) position = containerWidth;
+
+                    // Update UI
+                    $(".after-image-box").css("width", position);
+                    $(".slider-handle").css("left", position);
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,134 @@
+body {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  background: #000;
+  font-size: medium;
+  /* background-color: black; */
+  margin: 0;
+  border-radius: 5px;
+  /*it is use for profile img you want */
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  background-color: blue;
+  color: white;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+/* .container-fluid-custom{
+    background-color:skyblue;
+    padding:50px 20px;
+    border-radius:10px; 
+} */
+footer {
+  background-color: lightgreen;
+  text-align: center;
+  padding: 12px;
+}
+
+.container py-5 {
+  /* border: 5px solid red; */
+  /* box-sizing:border-box; */
+  gap: 20px;
+  /*if double margin is given two cards then we use gap for divide into half*/
+  background-color: skyblue;
+  margin-top: 12px;
+  /* flex: 1; */
+}
+
+.card {
+  background-color: orangered;
+  width: 300px;
+  padding: 30px;
+  border-radius: 15px;
+  flex-direction: row;
+  /*for the use of i want all cards in single row */
+  transition: 0.3s;
+  margin-right: 10%;
+  background-image:none;
+  border: none;
+  height: 300px;
+  font-size: medium;
+}
+
+#ads {
+  background-color: brown;
+}
+
+/* .card-h1{
+    margin-bottom:10px;
+} */
+.card:hover {
+  transform: translateY(-8px);
+  background: #333;
+  color: #fff;
+}
+
+.card-image:hover {
+  transform: translateY(-10px);
+  background: #f3f3f3;
+}
+
+.card-image {
+  border-radius: 10px;
+  flex-direction: column;
+  transition: 0.5s;
+  margin-right: 10%;
+  background-image: none;
+}
+
+/* .site-footer {
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+} */
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.social-icon {
+  width: 35px;
+  height: 35px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: scale(1.2);
+}
+
+/* Icon Backgrounds (use actual image URLs or SVG) */
+.social-icon.facebook {
+  background-image: url('https://cdn-icons-png.flaticon.com/128/5968/5968764.png');
+}
+
+.social-icon.twitter {
+  background-image: url('https://cdn-icons-png.flaticon.com/512/124/124021.png');
+}
+
+.social-icon.instagram {
+  background-image: url('https://cdn-icons-png.flaticon.com/128/4138/4138124.png');
+}
+
+.social-icon.linkedin {
+  background-image: url('https://cdn-icons-png.flaticon.com/128/4494/4494497.png');
+}
+
+/* #Home {
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+} */
+/* #Home a{
+    padding: 6px;
+}  */

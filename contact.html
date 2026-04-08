@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS242-Experiment 1-Contact</title>
+    <style>
+        body{
+            background-color:red;
+        }
+        nav{
+            background-color:blue;
+            padding:12px;
+        }
+        header{
+            background-color: lightpink;
+            margin: 0;
+        }
+        footer{
+            background-color: blueviolet;
+            padding: 30px;
+        }
+        main{
+            background-color: brown;
+            margin: auto;
+            text-align: center;
+        }
+        nav a{
+            margin-left: 12px;
+            text-decoration: none;
+        }
+    </style>   
+</head>
+<body>
+    <header>
+        <h1>Contact The CSE Department</h1>
+    </header>
+    <hr>
+    <nav>
+        <a href="tailwind.html">Tailwind CSS</a>
+        <a href="index.html">Home</a>   
+        <a href="about.html">About Us</a>  
+        <a href="new.html">New</a>
+    </nav>
+    <hr>
+
+    <main>
+        <section>
+            <h2>Student Inquiry Form</h2>
+            <form action="#">
+                <p>
+                    <label for="fname">Full Name:</label><br>
+                    <input type="Text" id="fname" name="fname" required>
+                </p>
+
+                <p>
+                    <label for="email">Email Address:</label><br>
+                    <input type="text" id="email" name="email" required>
+                </p>
+
+                <p>
+                    <label for="query">Inquiry Type:</label><br>
+                    <select id="query" name="query" ></select>
+                </p>
+                <button type="submit">Submit Inquiry</button>
+            </form>
+            <hr>
+        </section>
+    </main>
+    <footer>
+        <p>Rajarambapu Institute of technology,Rajaramnagar</p>
+    </footer>
+</body>
+</html>

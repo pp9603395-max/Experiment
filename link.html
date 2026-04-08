@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link</title>
+ <style>
+        body{
+            background-color:lightgreen ;
+        }
+        .nav{
+            background-color: black;
+            text-decoration: none;
+            padding:15px;
+            margin:20px;
+            text-align: center;
+        }
+        .nav:hover, nav a:hover {
+            color: #4ade80; /* Changes color when you hover */
+            text-decoration: none; /* Keeps the underline away */
+        }
+        .table{
+            background-color: blue;
+        }
+        td, th {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+        .btn-primary{
+            background-color:blue;
+        }
+        .btn-secondary{
+            background-color:grey;
+        }
+        .btn-success{
+            background-color:green;
+        }
+        .btn-danger{
+            background-color:red;
+        }
+        .btn-warning{
+            background-color:yellow;
+        }
+        footer{
+            background-color:red;
+            padding:12px;
+            text-align:center;
+        }
+  </style>
+</head>
+<body>
+    <header>
+        <h1>Student Marks</h1>
+        <p>Computer Science Engineering</p>
+    </header>
+    <hr>
+    <div class="nav">
+        <a class="nav-link" href="tailwind.html">Tailwind CSS</a>
+        <a class="nav-link active" aria-current="page" href="Active.html">Active</a>
+       <a class="nav-link" href="link.html">Link</a>
+       <a class="nav-link" href="bootstrap.html">Bootstrap</a>
+       <a class="nav-link disabled" aria-disabled="true" href="Disabled.html">Disabled</a>
+    </div>
+    <hr>
+    <table class="table">
+       <thead>
+           <tr>
+             <th scope="col">Sr.No</th>
+             <th scope="col">Name</th>
+             <th scope="col">Subject</th>
+             <th scope="col">Marks</th>
+          </tr>
+     </thead>
+     <tbody>
+          <tr>
+             <th scope="row">1</th>
+             <td>Swayam</td>
+             <td>Discrete Mathematics</td>
+             <td>95</td>
+          </tr>
+          <tr>
+             <th scope="row">2</th>
+             <td>Nitin</td>
+             <td>C Programming</td>
+             <td>90</td>
+          </tr>
+          <tr>
+              <th scope="row">3</th>
+              <td>Mukesh</td>
+              <td>MDM</td>
+              <td>89</td>
+          </tr>
+     </tbody>
+  </table>
+  <hr>
+  <button type="button" class="btn btn-primary">HTML</button>
+  <button type="button" class="btn btn-secondary">CSS</button>
+  <button type="button" class="btn btn-success">JavaScript</button>
+  <button type="button" class="btn btn-danger">React</button>
+  <button type="button" class="btn btn-warning">Java</button>
+  <h1>h1. HTML</h1>
+  <h2>h2. CSS</h2>
+  <h3>h3. JavaScript</h3>
+  <h4>h4. React</h4>
+  <h5>h5. Java</h5>
+</body>
+<hr>
+<footer>
+    <p>Made with &#10084;</p>
+    <p>
+        References:
+        <a herf="https://getbootstrap.com/docs/5.3/content/typography/">Source 1</a>
+        <a href="https://getbootstrap.com/docs/5.3/components/buttons/">Source 2</a>
+    </p>
+</footer>
+</html>

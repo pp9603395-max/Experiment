@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css">
+    <title>css</title>
+    <style>
+        .p-10:hover {
+            transform: translateY(-10px);
+            transition: 0.3s;
+        }
+
+        .py-2:hover {
+            transform: translateY(-10px);
+            transition: 0.3s;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            background-color: #333;
+            padding: 10px;
+        }
+
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            /* Hides the menu */
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            list-style: none;
+            padding: 0;
+        }
+
+        .dropdown-content li a {
+            color: black;
+            padding: 12px 16px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown:hover .dropbtn {
+            background-color: #555;
+        }
+
+        .dropdown:hover .arrow {
+            display: inline-block;
+            transform: rotate(180deg);
+            /* Flips the arrow up */
+        }
+
+        .feature-list {
+            margin-top: 20px;
+            background-color: blueviolet;
+        }
+
+        .main-heading {
+            font-weight: 900;
+            /* Use 900 for extra bold, or 'bold' for standard */
+            font-size: 28px;
+            color: #222;
+            text-transform: uppercase;
+            /* Optional: makes it look more like a title */
+        }
+
+        code {
+            background-color: red;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #d63384;
+        }
+
+        h2 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        main {
+            max-width: 1000px;
+            /*it is outside the html elements*/
+            margin: auto;
+            /*area inside the html elements*/
+            padding: 20px;
+            background-color: white;
+            box-sizing: border-box;
+        }
+
+
+        p {
+            margin: 20px;
+        }
+
+        .product {
+            width: 500px;
+            margin: auto;
+            margin-top: 100px;
+        }
+
+        .main-img img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .thumbnails {
+            display: flex;
+            /* Aligns items in a row */
+            justify-content: center;
+            /* Centers the thumbnails */
+            flex-wrap: wrap;
+            /* Allows them to move to a new line if screen is small */
+            margin-top: 12px;
+        }
+
+        .thumbnails img {
+            width: 80px;
+            margin: 5px;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .thumbnails img:hover {
+            border: 3px solid #007bff;
+        }
+
+        h6 {
+            z-index: 100;
+            position: absolute;
+            top: 160px;
+            color: #333;
+            left: 550px;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 pt-32">
+    <header class="fixed w-full z-20 top-0 start-0 shadow-md">
+        <nav class="bg-blue-700 border-gray-200 dark:bg-gray-900">
+            <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
+                <a href="#" class="flex items-center space-x-3">
+                    <img src="https://flowbite.com/docs/images/logo.svg" class="h-8" alt="Flowbite Logo" />
+                    <span class="self-center text-2xl font-semibold whitespace-nowrap text-white">Flowbite</span>
+                </a>
+                <div class="flex items-center space-x-6">
+                    <a href="signup.html" class="text-sm font-medium text-white hover:underline">Login</a>
+                </div>
+            </div>
+        </nav>
+        <nav class="bg-gray-100 border-y border-gray-200">
+            <div class="max-w-screen-xl px-4 py-3 mx-auto">
+                <ul class="flex flex-row font-medium mt-0 space-x-8 text-sm">
+                    <li class="dropdown">
+                        <a href="index.html" class="dropbtn">
+                            Home <span class="arrow">&#9662;</span>
+                        </a>
+                        <ul class="dropdown-content">
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="new.html">New</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="bootstrap.html" class="dropbtn">
+                            BootStrap <span class="arrow">&#9662;</span>
+                        </a>
+                        <ul class="dropdown-content">
+                            <li><a href="active.html">Active</a></li>
+                            <li><a href="link.html">Link</a></li>
+                            <li><a href="Disabled.html">Disabled</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="tailwind.html" class="text-gray-900 hover:text-blue-600">Tailwind CSS</a></li>
+                    <li><a href="teams.html" class="text-gray-900 hover:text-blue-600">Team</a></li>
+                    <li><a href="features.html" class="text-gray-900 hover:text-blue-600">Features</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <h6>E-commerce Product Gallery</h6>
+
+    <div class="product">
+        <div class="main-img">
+            <img id="mainImage" src="https://picsum.photos/500/300?1">
+        </div>
+        <div class="thumbnails">
+            <img src="https://picsum.photos/500/300?1">
+            <img src="https://picsum.photos/500/300?2">
+            <img src="https://picsum.photos/500/300?3">
+            <img src="https://picsum.photos/500/300?4">
+        </div>
+    </div>
+
+    <main>
+        <section>
+            <h1 class="main heading">CSS Information</h1>
+            <p>
+                CSS (Cascading Style Sheets) is a stylesheet language used to describe the presentation and
+                styling of a document written in HTML or XML.It controls how elements are rendered on screen, on
+                paper
+            </p>
+
+            <br>
+            <h1>Core Features:</h1>
+            <div class="feature-list">
+                <strong>Separation of Content and Presentation:</strong><br>CSS enables developers to separate the
+                structure (HTML) from the visual design (CSS), improving accessibility, maintainability, and
+                consistency.
+            </div>
+
+            <div class="feature-list">
+                <strong>Styling Capabilities:</strong><br>It controls layout, colors, fonts, spacing, animations, and
+                responsive design for various devices (desktops, tablets, mobiles).
+            </div>
+
+            <div class="feature-list">
+                <strong>Responsive Design:</strong><br>CSS uses tools like Flexbox, CSS Grid, and media queries to
+                create layouts that adapt to different screen sizes.
+            </div>
+            <br>
+
+            <h2>Key Features:</h2>
+            <div class="feature-list">
+                <strong>Selectors:</strong><br>Target HTML elements using tags, classes, IDs, attributes, or
+                pseudo-classes (e.g., :hover, :focus).
+            </div>
+
+            <div class="feature-list">
+                <strong>Syntax:</strong><br>A rule consists of a selector followed by a declaration block (in curly
+                braces {}), containing properties and values:
+                <pre>
+                <code>
+                    p {
+                      color: red;
+                      font-size: 16px;
+                    }
+                </code>
+             </pre>
+            </div>
+
+            <div class="feature-list">
+                <strong>Cascading Priority:</strong><br>When multiple rules apply, the browser uses specificity, source
+                order, and importance to determine which style takes precedence.
+            </div>
+            <br>
+
+            <h3>Development and Standards:</h3>
+            <ul1>
+                <li>Developed by: World Wide Web Consortium (W3C).</li>
+                <li>Initial Release: December 17, 1996</li>
+                <li>Latest Version: CSS 3 is not a single release but a modular specification. The latest updates are
+                    released as individual modules (e.g., CSS Grid, CSS Variables), with regular snapshots published
+                    (last updated: December 7, 2023). </li>
+                <li>Open Format: CSS is an open standard, with free validation tools available at W3C CSS Validator.
+                </li>
+            </ul1>
+            <br>
+
+            <h4>Usage:</h4>
+            <div class="feature-list">
+                <strong>Inline CSS:</strong><br>Applied directly in HTML using the style attribute (not recommended for
+                large projects).
+            </div>
+
+            <div class="feature-list">
+                <strong>Internal CSS:</strong><br>Defined within <code>&lt;style&gt;</code> tags in the HTML
+                <code>&lt;head&gt;</code>.
+            </div>
+
+            <div class="feature-list">
+                <strong>External CSS:</strong><br>Stored in a separate .css file and linked via
+                <code>&lt;link&gt;</code> tags — the most efficient and scalable method.
+            </div>
+        </section>
+
+        <br>
+
+        <article>
+            <section>
+                <h5>img with CSS</h5>
+                <figure>
+                    <img src="https://imgs.search.brave.com/NuPjZdBhu6lveVJQ_lx5SGTEhUA78cyIEuNMIgqL8n4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMudW5zcGxhc2gu/Y29tL3Bob3RvLTE1/ODUzODQxMDc1Njgt/NWJjNTg4YzdlZWZk/P2l4bGliPXJiLTQu/MS4wJml4aWQ9TTN3/eE1qQTNmREI4TUh4/elpXRnlZMmg4TTN4/OFkyOWtaU1V5TUdO/emMzeGxibnd3Zkh3/d2ZIeDhNQT09JmZt/PWpwZyZxPTYwJnc9/MzAwMA"
+                        height="100" ,width="100">
+                    <figcaption>figure:CSS Source Code</figcaption>
+                </figure>
+            </section>
+        </article>
+    </main>
+</body>
+
+</html>

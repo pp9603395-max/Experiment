@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css">
+    <script src="https://code.jquery.com/jquery-4.0.0.js"
+        integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>Tailwind CSS</title>
+    <link rel="stylesheet" href="tailwind.css">
+    <style>
+        .container1 {
+            display: flex;
+            background-color: Blue;
+        }
+
+        .container1 div {
+            background-color: #f1f1f1;
+            margin: 10px;
+            padding: 20px;
+            font-size: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .profile-img {
+            height: 75px;
+            width: 75px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            margin: -60px auto 15px;
+            display: block;
+            object-fit: cover;
+            background-color: #f3f3f3;
+        }
+
+        .row {
+            display: flex;
+            gap: 50px;
+            margin-top: 30px;
+            justify-content: center;
+            margin-bottom: 12px;
+            margin-left: 150px;
+        }
+
+        .card1 {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            display: block;
+            transition: 0.3s;
+        }
+
+        .card1:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Keeping your custom hover logic for the cards if you use them later */
+        .card1-custom {
+            transition: 0.3s;
+        }
+
+        .card1-custom:hover {
+            transform: translateY(-10px);
+        }
+
+        h2 {
+            color: indigo;
+        }
+
+        footer {
+            text-align: center;
+            background-color: brown;
+            padding: 12px;
+            margin: 0;
+        }
+
+        .p-10:hover {
+            transform: translateY(-10px);
+            transition: 0.3s;
+        }
+
+        .py-2:hover {
+            transform: translateY(-10px);
+            transition: 0.3s;
+        }
+
+        /* Basic Navbar Styling */
+        .nav-links {
+            list-style: none;
+            display: flex;
+            background-color: #333;
+            padding: 10px;
+        }
+
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+        }
+
+        /* Dropdown Container */
+        .dropdown {
+            position: relative;
+        }
+
+        /* Hidden Sub-menu */
+        .dropdown-content {
+            display: none;
+            /* Hides the menu */
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            list-style: none;
+            padding: 0;
+        }
+
+        .dropdown-content li a {
+            color: black;
+            padding: 12px 16px;
+        }
+
+        /* Show the menu on hover */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Change arrow color/style on hover */
+        .dropdown:hover .dropbtn {
+            background-color: #555;
+        }
+
+        .dropdown:hover .arrow {
+            display: inline-block;
+            transform: rotate(180deg);
+            /* Flips the arrow up */
+        }
+
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        button1 {
+            padding: 10px 10px 20px;
+            margin: 10px 0 0;
+        }
+
+        button1 id {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: black;
+            color: white;
+        }
+
+        button1 id:hover {
+            opacity: 0.8;
+            /*to see upon size in the body*/
+        }
+
+        .highlight {
+            color: white;
+            background-color: blue;
+            font-weight: bold;
+        }
+
+        /* ADDED GALLERY CODE BELOW WITHOUT CHANGING ABOVE */
+        .product {
+            width: 500px;
+            margin: auto;
+            margin-top: 100px;
+        }
+
+        .main-img img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .thumbnails {
+            display: flex;
+            /* Aligns items in a row */
+            justify-content: center;
+            /* Centers the thumbnails */
+            flex-wrap: wrap;
+            /* Allows them to move to a new line if screen is small */
+            margin-top: 12px;
+        }
+
+        .thumbnails img {
+            width: 80px;
+            margin: 5px;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .thumbnails img:hover {
+            border: 3px solid #007bff;
+        }
+
+        h4{
+            z-index: 100;
+            position: absolute;
+            top: 160px;
+            color: #333;
+            left: 550px;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 pt-32">
+    <header class="fixed w-full z-20 top-0 start-0 shadow-md">
+        <nav class="bg-blue-700 border-gray-200 dark:bg-gray-900">
+            <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
+                <a href="#" class="flex items-center space-x-3">
+                    <img src="https://flowbite.com/docs/images/logo.svg" class="h-8" alt="Flowbite Logo" />
+                    <span class="self-center text-2xl font-semibold whitespace-nowrap text-white">Flowbite</span>
+                </a>
+                <div class="flex items-center space-x-6">
+                    <a href="signup.html" class="text-sm font-medium text-white hover:underline">Login</a>
+                </div>
+            </div>
+        </nav>
+        <nav class="bg-gray-100 border-y border-gray-200">
+            <div class="max-w-screen-xl px-4 py-3 mx-auto">
+                <ul class="flex flex-row font-medium mt-0 space-x-8 text-sm">
+                    <li class="dropdown">
+                        <a href="index.html" class="dropbtn">
+                            Home <span class="arrow">&#9662;</span>
+                        </a>
+                        <ul class="dropdown-content">
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="new.html">New</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="bootstrap.html" class="dropbtn">
+                            BootStrap <span class="arrow">&#9662;</span>
+                        </a>
+                        <ul class="dropdown-content">
+                            <li><a href="active.html">Active</a></li>
+                            <li><a href="link.html">Link</a></li>
+                            <li><a href="Disabled.html">Disabled</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="teams.html" class="text-gray-900 hover:text-blue-600">Team</a></li>
+                    <li><a href="features.html" class="text-gray-900 hover:text-blue-600">Features</a></li>
+                    <div class="card1" style="position: absolute; right:2px; ">
+                        <h2 class="h1">Color Changer Card</h2>
+                        <p class="p">Click the button to change background color</p>
+                        <button id="colorBtn">Change Color</button>
+                    </div>
+                </ul>
+            </div>
+
+            <form class="max-w-md mx-auto">
+                <label for="search" class="block mb-2.5 text-sm font-medium text-heading sr-only ">Search</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                        <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                                d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+
+                        </svg>
+
+                    </div>
+                    <input type="search" id="search"
+                        class="block w-full p-3 ps-9 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+                        placeholder="Search" required />
+                    <button type="button"
+                        class="absolute end-1.5 bottom-1.5 text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded text-xs px-3 py-1.5 focus:outline-none">Search</button>
+                </div>
+            </form>
+        </nav>
+    </header>
+
+    <h4>E-commerce Product Gallery</h4>
+
+    <div class="product">
+        <div class="main-img">
+            <img id="mainImage" src="https://picsum.photos/500/300?1">
+        </div>
+        <div class="thumbnails">
+            <img src="https://picsum.photos/500/300?1">
+            <img src="https://picsum.photos/500/300?2">
+            <img src="https://picsum.photos/500/300?3">
+            <img src="https://picsum.photos/500/300?4">
+        </div>
+    </div>
+
+    <section class="p-8 space-y-4">
+        <div class="container">
+            <h2 class="text-lg font-bold">Transitions</h2>
+            <h1 id="title">JavaScript DOM Manipulation</h1>
+            <p id="text">click the button to change the text</p>
+            <button
+                class="px-4 py-2 bg-blue-500 text-white rounded transition delay-150 duration-300 ease-in-out hover:bg-red-500"
+                button onclick="changeText()">Button A</button>
+            <button
+                class="px-4 py-2 bg-blue-500 text-white rounded transition delay-300 duration-300 ease-in-out hover:bg-red-500"
+                button onclick="changeColor()">Button B</button>
+            <button
+                class="px-4 py-2 bg-blue-500 text-white rounded transition delay-700 duration-300 ease-in-out hover:bg-red-500"
+                button onclick="toggleImage()">Button C</button>
+            <img id="demoImg"
+                src="https://imgs.search.brave.com/7zTGnGWkrwTtakEeRVfCzh9OfuyWLx9HJuFQTK713tE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTQ2/OTk0MDE2Ny9waG90/by90ZWFjaGVyLWFu/ZC1zdHVkZW50cy1z/bWlsaW5nLWluLXRl/Y2hub2xvZ3ktY2xh/c3MuanBnP3M9NjEy/eDYxMiZ3PTAmaz0y/MCZjPWhjdzNZM1Ri/R0d2Y1lBU21KaXRN/dkRqUGNuQlIwMnV5/ZkxhRzJGUlBPMWM9">
+        </div>
+
+
+    </section>
+
+
+    <hr class="my-8">
+
+    <h1>FLEXBOX</h1>
+
+    <h1>Create a Flex Container</h1>
+
+    <div class="container1">
+        <div>HTML</div>
+        <div>CSS</div>
+        <div>JavaScript</div>
+        <div>React</div>
+        <div>JSON</div>
+    </div>
+    <p>Flexbox must have a parent element with the display property set to flex or inline-flex.</p>
+    <p>Direct child elements of the flex container automatically becomes flex items.</p>
+
+    <div class="container">
+        <p>This text will be replaced.</p>
+    </div>
+    <button onclick="changeHTML()">Update HTML</button>
+    <hr>
+
+    <h5>CARDS</h5>
+
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card p-4">
+                    <img src="https://imgs.search.brave.com/wLjt9bMfWqAa7nSuz2yehLVIsY1wc2CZShZjr8xgt6E/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMuc2Vla2xvZ28u/Y29tL2xvZ28tcG5n/LzIwLzIvaHRtbDUt/bG9nby1wbmdfc2Vl/a2xvZ28tMjA2ODM0/LnBuZw"
+                        class="profile-img">
+                    <h3>HTML Information</h3>
+                    <p class="text-muted">
+                        HTML (HyperText Markup Language) is the standard markup language for creating and structuring
+                        web pages. It defines the content and layout of web content using a system of tags and
+                        elements......
+                    </p>
+                    <a href="file:///C:/Users/Prathamesh%20Patil/OneDrive/Documents/Semester%20IV/2403082_webdesign/Html/Experiments/html.html"
+                        class="know-more-box">Know More</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4">
+                    <img src="https://imgs.search.brave.com/MwC08NONnLzJUuJ6_lA_1Ivmlj4Jq1AyJr7fClBZ7GE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly8xMDAw/bWFyY2FzLm5ldC93/cC1jb250ZW50L3Vw/bG9hZHMvMjAyMS8w/Mi9DU1MtTG9nby01/MDB4MjgzLmpwZw"
+                        class="profile-img">
+                    <h3>CSS Information</h3>
+                    <p>
+                        CSS (Cascading Style Sheets) is a stylesheet language used to describe the presentation and
+                        styling of a document written in HTML or XML.It controls how elements are rendered on screen, on
+                        paper....
+                    </p>
+                    <a href="file:///C:/Users/Prathamesh%20Patil/OneDrive/Documents/Semester%20IV/2403082_webdesign/Html/Experiments/CSS.html"
+                        class="know-more-box">Know More</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4">
+                    <img src="https://imgs.search.brave.com/4KsWlin3_5Ctv0Mr6yMjbaW8xDKcYE0vrfbcDV-VjJM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9sb2dv/c3BuZy5vcmcvZG93/bmxvYWQvamF2YXNj/cmlwdC9sb2dvLWph/dmFzY3JpcHQtaWNv/bi0yNTYucG5n"
+                        class="profile-img">
+                    <h3>JAVASCRIPT Information</h3>
+                    <p>
+                        JavaScript is a high-level, interpreted programming language that is a core technology of the
+                        web, alongside HTML and CSS. Created by Brendan Eich at Netscape in 1995 (originally as
+                        LiveScript)......
+                    </p>
+                    <a href="file:///C:/Users/Prathamesh%20Patil/OneDrive/Documents/Semester%20IV/2403082_webdesign/Html/Experiments/JavaScript.html"
+                        class="know-more-box">Know More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+
+            $(".thumbnails img").click(function () {
+
+                let imgSrc = $(this).attr("src");
+
+                $("#mainImage").fadeOut(700, function () {
+
+                    $(this).attr("src", imgSrc).fadeIn(700);
+
+                });
+
+            });
+
+        });
+    </script>
+    <script src="Script.js"></script>
+</body>
+<footer>
+    <p>made with &#10084;</p>
+    <p>
+        References:
+        <a href="https://tailwindcss.com/docs/transition-delay">Source 1</a>
+        <a href="https://tailwindcss.com/docs/place-self">Source 2</a>
+    </p>
+    <div class="flex items-center space-x-1">
+        <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+            fill="currentColor" viewBox="0 0 24 24">
+            <path
+                d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+        </svg>
+        <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+            fill="currentColor" viewBox="0 0 24 24">
+            <path
+                d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+        </svg>
+        <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+            fill="currentColor" viewBox="0 0 24 24">
+            <path
+                d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+        </svg>
+        <svg class="w-5 h-5 text-fg-yellow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+            fill="currentColor" viewBox="0 0 24 24">
+            <path
+                d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+        </svg>
+        <svg class="w-5 h-5 text-fg-disabled" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+            height="24" fill="currentColor" viewBox="0 0 24 24">
+            <path
+                d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+        </svg>
+    </div>
+
+</footer>
+
+</html>

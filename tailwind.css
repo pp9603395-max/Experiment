@@ -1,0 +1,50 @@
+body {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: medium;
+    margin: 0;
+    border-radius: 5px;
+    padding: 20px;
+}
+
+.container py-5 {
+    gap: 20px;
+    background-color: sky-blue;
+    margin-top: 5px;
+    margin-left: 40px;
+}
+
+.card {
+    background-color: orangered;
+    width: 300px;
+    padding: 30px;
+    border-radius: 15px;
+    flex-direction: row;
+    /*for the use of i want all cards in single row */
+    transition: 0.3s;
+    margin-right: 10%;
+    background-image: none;
+    border: none;
+    height: 300px;
+    font-size: medium;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.know-more-box {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.know-more-box:hover {
+    background-color: #0056b3;
+}

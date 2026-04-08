@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css">
+    <title>TEAMS</title>
+    <style>
+        h2 { color: indigo; }
+        footer {
+            text-align: center;
+            background-color: brown;
+            padding: 12px;
+            color: white;
+        }
+        
+        /* Custom styles for the overlapping effect */
+        .circle-stack {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 0;
+        }
+        .step-circle {
+            width: 80px;
+            height: 80px;
+            background-color: #f23691; /* The pink from your image */
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            border: 4px solid white;
+            margin-right: -20px; /* Creates the overlap */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        /* Z-index to stack 05 on top of 04, etc. */
+        .step-circle:nth-child(1) { z-index: 5; }
+        .step-circle:nth-child(2) { z-index: 4; }
+        .step-circle:nth-child(3) { z-index: 3; }
+        .step-circle:nth-child(4) { z-index: 2; }
+        .step-circle:nth-child(5) { z-index: 1; margin-right: 0; }
+        .step-circle:hover{
+            transform:translateY(-10px);
+            transition:0.3s;
+        }
+        /* 1. The Scene */
+        .card-container {
+          width: 400px;
+          height: 250px;
+          perspective: 1000px;
+        }
+
+        /* 2. The Card */
+        .card {
+           width: 100%;
+           height: 100%;
+           position: relative;
+           transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+           transform-style: preserve-3d;
+  
+           /* Latverian Aesthetic: Dark Metallic Glass */
+           background: linear-gradient(135deg, rgba(40, 40, 40, 0.9), rgba(10, 10, 10, 0.95));
+           border: 1px solid rgba(255, 255, 255, 0.1);
+           border-radius: 20px;
+           box-shadow: 0 15px 35px rgba(231, 54, 54, 0.5);
+           color: white;
+           padding: 30px;
+           display: flex;
+           flex-direction: column;
+           justify-content: space-between;
+        }
+
+        /* 3. The Hover State */
+        .hover-3d:hover .card {
+           transform: rotateY(20deg) rotateX(10deg);
+           box-shadow: -20px 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        /* 4. The 3D "Pop" for Content */
+        .card-content {
+            transform: translateZ(60px); /* This lifts the text off the card surface */
+            transform-style: preserve-3d;
+        }
+
+        /* Optional: Slight glow on the flower icon */
+        .card-content .text-5xl {
+           text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+        .hover-gallery {
+          position: relative;
+         height: 350px; /* Adjust based on image height */
+         perspective: 1000px;
+         margin: 2rem auto;
+         display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .hover-gallery img {
+          position: absolute;
+          width: 4000px;
+         border-radius: 12px;
+          box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+          transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+          cursor: pointer;
+          border: 4px solid white;
+          height:200px;
+  
+         /* Stack them slightly offset to show there are multiple images */
+          transform: rotateY(-15deg) rotateX(10deg);
+        }
+
+
+        /* The Hover Animation - Fanning Out */
+        .hover-gallery:hover img:nth-child(1) { transform: translateX(-150px) rotate(-15deg) translateZ(50px); }
+        .hover-gallery:hover img:nth-child(2) { transform: translateX(-50px) rotate(-5deg) translateZ(100px); }
+        .hover-gallery:hover img:nth-child(3) { transform: translateX(50px) rotate(5deg) translateZ(100px); }
+        .hover-gallery:hover img:nth-child(4) { transform: translateX(150px) rotate(15deg) translateZ(50px); } 
+
+        /* Brighten the image you are specifically pointing at */
+        .hover-gallery img:hover {
+           z-index: 100;
+           transform: scale(1.1) translateZ(200px) !important;
+           box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        /* Dropdown Container */
+        .dropdown {
+           position: relative;
+        }
+
+        /* Hidden Sub-menu */
+        .dropdown-content {
+          display: none; /* Hides the menu */
+          position: absolute;
+          background-color: #f9f9f9;
+          min-width: 160px;
+          box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+         list-style: none;
+         padding: 0;
+        }
+
+        .dropdown-content li a {
+           color: black;
+           padding: 12px 16px;
+        }
+
+        /* Show the menu on hover */
+        .dropdown:hover .dropdown-content {
+          display: block;
+        }
+
+        /* Change arrow color/style on hover */
+        .dropdown:hover .dropbtn {
+          background-color: #555;
+        }
+
+        .dropdown:hover .arrow {
+         display: inline-block;
+         transform: rotate(180deg); /* Flips the arrow up */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 pt-32"> 
+
+    <header class="fixed w-full z-20 top-0 start-0 shadow-md">
+        <nav class="bg-blue-700 border-gray-200 dark:bg-gray-900">
+            <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
+                <a href="#" class="flex items-center space-x-3">
+                    <img src="https://flowbite.com/docs/images/logo.svg" class="h-8" alt="Flowbite Logo" />
+                    <span class="self-center text-2xl font-semibold whitespace-nowrap text-white">Flowbite</span>
+                </a>
+                <div class="flex items-center space-x-6">
+                    <a href="signup.html" class="text-sm font-medium text-white hover:underline">Login</a>
+                </div>
+            </div>
+        </nav>
+        <nav class="bg-gray-100 border-y border-gray-200">
+            <div class="max-w-screen-xl px-4 py-3 mx-auto">
+                <ul class="flex flex-row font-medium mt-0 space-x-8 text-sm">
+                     <li class="dropdown">
+                      <a href="index.html" class="dropbtn">
+                        Home <span class="arrow">&#9662;</span>
+                      </a>
+                      <ul class="dropdown-content">
+                          <li><a href="about.html">About Us</a></li>
+                          <li><a href="contact.html">Contact Us</a></li>
+                          <li><a href="new.html">New</a></li>
+                      </ul>
+                  </li>
+                   <li class="dropdown">
+                      <a href="bootstrap.html" class="dropbtn">
+                         BootStrap <span class="arrow">&#9662;</span>
+                      </a>
+                      <ul class="dropdown-content">
+                          <li><a href="active.html">Active</a></li>
+                          <li><a href="link.html">Link</a></li>
+                          <li><a href="Disabled.html">Disabled</a></li>
+                      </ul>
+                  </li>
+                    <li><a href="tailwind.html" class="text-gray-900 hover:text-blue-600">Tailwind</a></li>
+                    <li><a href="features.html" class="text-gray-900 hover:text-blue-600">Features</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    
+    <form class="max-w-md mx-auto">
+       <div class="relative z-0 w-full mb-5 group">
+         <input type="email" name="floating_email" id="floating_email" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " required />
+         <label for="floating_email" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Email address</label>
+     </div>
+     <div class="relative z-0 w-full mb-5 group">
+          <input type="password" name="floating_password" id="floating_password" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " required />
+          <label for="floating_password" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Password</label>
+      </div>
+      <div class="relative z-0 w-full mb-5 group">
+          <input type="password" name="repeat_password" id="floating_repeat_password" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " required />
+          <label for="floating_repeat_password" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Confirm password</label>
+      </div>
+      <div class="grid md:grid-cols-2 md:gap-6">
+          <div class="relative z-0 w-full mb-5 group">
+             <input type="text" name="floating_first_name" id="floating_first_name" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " required />
+              <label for="floating_first_name" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">First name</label>
+          </div>
+         <div class="relative z-0 w-full mb-5 group">
+              <input type="text" name="floating_last_name" id="floating_last_name" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " required />
+              <label for="floating_last_name" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Last name</label>
+         </div>
+       </div>
+       <div class="grid md:grid-cols-2 md:gap-6">
+          <div class="relative z-0 w-full mb-5 group">
+             <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" name="floating_phone" id="floating_phone" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " required />
+              <label for="floating_phone" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Phone number</label>
+         </div>
+         <div class="relative z-0 w-full mb-5 group">
+             <input type="text" name="floating_company" id="floating_company" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " required />
+             <label for="floating_company" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Company (Ex. Google)</label>
+          </div>
+      </div>
+     
+      <label for="message" class="block mb-2.5 text-sm font-medium text-heading">Your message</label>
+      <textarea id="message" rows="4" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body" placeholder="Write your thoughts here..."></textarea>
+
+     <button type="submit" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Submit</button>
+    </form>
+    <a href="#" class="hover-3d my-12 mx-2 cursor-pointer">
+        <div class="card-container">
+            <div class="card">
+               <div class="card-content">
+                   <div class="font-bold"> Rajarambapu Institute Of Technology</div>
+                   <div class="text-5xl opacity-10">❁</div>
+                   <div class="text-lg mb-4 opacity-40">2403082</div>
+                   <div class="flex justify-between">
+                        <div class="text-xs opacity-20">CARD HOLDER</div>
+                        <div>Prathamesh Patil</div>
+                  </div>
+                  <div>
+                        <div class="text-xs opacity-20">EXPIRES</div>
+                        <div>2028</div>
+                  </div>
+             </div>
+         </div>
+        </div>
+    </a>
+    <figure class="hover-gallery max-w-60">
+        <img src="https://imgs.search.brave.com/vzYygFjLX8Yvb9s9b78Q6TA1P60sODKKOei1CL9_2K8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTIx/NzAxMTU0MS9waG90/by9qYXZhLWxpbmVz/LW9mLWNvZGUtZm9y/LXdlYnNpdGUtYXBw/bGljYXRpb24tc2Ny/aXB0LWxhbmd1YWdl/LWZvci1zb2Z0d2Fy/ZS1kZXZlbG9wbWVu/dC12dWUuanBnP3M9/NjEyeDYxMiZ3PTAm/az0yMCZjPUxIUC1l/dVlYSVlVRnItSG9l/U1o1cTAyRVk1TG1U/OUNhcjJvTmgtTW9s/Tms9" />
+        <img src="https://imgs.search.brave.com/sx5wqTbppPchMCRbrtT-M0njL6wjNlUU-luja5LkU-Q/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTE5/NDI0ODMyNC9waG90/by9zb2Z0d2FyZS1j/b21wdXRlci1wcm9n/cmFtbWluZy1jb2Rl/LmpwZz9zPTYxMng2/MTImdz0wJms9MjAm/Yz1IQmNrRUowY1Nf/dkhGd3dwYWh1X2hT/Z2d0QkFpOXY1VXN6/a0xyaEJHYmlzPQ" />
+        <img src="https://imgs.search.brave.com/KRIrw-wPKRM_Bb8bOYck3xg7MrqkihQPC2e0yqWZUtw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTIw/MjI1MDU4Ni9waG90/by9wcm9ncmFtLWNv/ZGUtamF2YXNjcmlw/dC1waHAtaHRtbC1j/c3Mtb2Ytc2l0ZS13/ZWItZGV2ZWxvcG1l/bnQtcHJvZ3JhbW1l/ci13b3JrZmxvdy1z/b3VyY2UtY29kZS5q/cGc_cz02MTJ4NjEy/Jnc9MCZrPTIwJmM9/eUNmYlY4WmNsdVZy/aDdGczhlMUNxT2Zn/UVNMQXlEVlF3RTA2/c3FPWWk0VT0" />
+       <img src="https://imgs.search.brave.com/zmjntiV-5HXPP70iDQx4Rl0u8JQ2q7Qj2SHI9RJHG5I/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMucGV4ZWxzLmNv/bS9waG90b3MvMjY1/MzM2Mi9wZXhlbHMt/cGhvdG8tMjY1MzM2/Mi5qcGVnP2F1dG89/Y29tcHJlc3MmY3M9/dGlueXNyZ2ImZHBy/PTEmdz01MDA" />
+   </figure>
+    <section class="p-8">
+        <h2 class="text-center text-2xl font-bold mb-6"></h2>
+        <div class="circle-stack">
+            <div class="step-circle">HTML</div>
+            <div class="step-circle">CSS</div>
+            <div class="step-circle">Python</div>
+            <div class="step-circle">React</div>
+            <div class="step-circle">Java</div>
+        </div>
+    </section>
+    
+    <div class="flex items-start gap-2.5">
+        <img class="w-8 h-8 rounded-full" src="https://imgs.search.brave.com/VE9bJjLlQi4si_vkO2rYcwalFPOsEaATNct6foYV2OA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/aGVyb2t1LmNvbS93/cC1jb250ZW50L3Vw/bG9hZHMvMjAyNS8w/My91bnNwbGFzaC1p/bnN0YW50LmpwZw" alt="Jese image">
+        <div class="flex flex-col w-full max-w-[320px] leading-1.5 p-4 bg-neutral-secondary-soft rounded-e-base rounded-es-base">
+          <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+             <span class="text-sm font-semibold text-heading">Prathamesh Patil</span>
+              <span class="text-sm text-body">11:46</span>
+           </div>
+           <p class="text-sm py-2.5 text-body">Hello Friends I am Full Stack Developer.</p>
+           <span class="text-sm text-body">Delivered</span>
+      </div>
+     <button id="dropdownMenuIconButton" data-dropdown-toggle="dropdownDots" data-dropdown-placement="bottom-start" class="inline-flex self-center items-center text-body hover:text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-tertiary focus:ring-4 focus:ring-neutral-tertiary rounded-base p-1.5 focus:outline-none" type="button">
+           <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M12 6h.01M12 12h.01M12 18h.01"/></svg>
+      </button>
+      <div id="dropdownDots" class="z-10 bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-40 block hidden">
+          <ul class="p-2 text-sm text-body font-medium" aria-labelledby="dropdownMenuIconButton">
+              <li>
+                  <a href="#" class="block w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded-md">Reply</a>
+              </li>
+              <li>
+                  <a href="#" class="block w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded-md">Forward</a>
+              </li>
+              <li>
+                 <a href="#" class="block w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded-md">Copy</a>
+              </li>
+               <li>
+                  <a href="#" class="block w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded-md">Report</a>
+              </li>
+              <li>
+                  <a href="#" class="block w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded-md">Delete</a>
+              </li>
+          </ul>
+      </div>
+  </div>
+   
+   <div class="relative mx-auto border-default bg-base border-[14px] rounded-[2.5rem] h-[600px] w-[300px]">
+        <div class="h-[32px] w-[3px] bg-base absolute -start-[17px] top-[72px] rounded-s-lg"></div>
+           <div class="h-[46px] w-[3px] bg-base absolute -start-[17px] top-[124px] rounded-s-lg"></div>
+          <div class="h-[46px] w-[3px] bg-base absolute -start-[17px] top-[178px] rounded-s-lg"></div>
+          <div class="h-[64px] w-[3px] bg-base absolute -end-[17px] top-[142px] rounded-e-lg"></div>
+          <div class="rounded-[2rem] overflow-hidden w-[272px] h-[572px] bg-neutral-primary ">
+           <img src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/hero/mockup-1-light.png" class="dark:hidden w-[272px] h-[572px]" alt="">
+         <img src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/hero/mockup-1-dark.png" class="hidden dark:block w-[272px] h-[572px]" alt="">
+       </div>
+  </div>
+  <div data-dial-init class="fixed end-6 bottom-6 group">
+       <div id="speed-dial-menu-default" class="flex flex-col items-center hidden mb-4 space-y-2">
+           <button type="button" data-tooltip-target="tooltip-share" data-tooltip-placement="left" class="flex justify-center items-center w-[52px] h-[52px] text-body hover:text-heading bg-neutral-primary-soft rounded-full border border-default shadow-xs hover:bg-neutral-secondary-medium hover:border-default-medium focus:ring-4 focus:ring-neutral-secondary-soft focus:outline-none">
+               <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M7.926 10.898 15 7.727m-7.074 5.39L15 16.29M8 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm12 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm0-11a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg>
+               <span class="sr-only">Share</span>
+         </button>
+         <div id="tooltip-share" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark rounded-base shadow-xs opacity-0 tooltip">
+              Share
+              <div class="tooltip-arrow" data-popper-arrow></div>
+          </div>
+         <button type="button" data-tooltip-target="tooltip-print" data-tooltip-placement="left" class="flex justify-center items-center w-[52px] h-[52px] text-body hover:text-heading bg-neutral-primary-soft rounded-full border border-default shadow-xs hover:bg-neutral-secondary-medium hover:border-default-medium focus:ring-4 focus:ring-neutral-secondary-soft focus:outline-none">
+              <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M16.444 18H19a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2.556M17 11V5a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v6h10ZM7 15h10v4a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-4Z"/></svg>
+              <span class="sr-only">Print</span>
+          </button>
+          <div id="tooltip-print" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark rounded-base shadow-xs opacity-0 tooltip">
+              Print
+             <div class="tooltip-arrow" data-popper-arrow></div>
+         </div>
+          <button type="button" data-tooltip-target="tooltip-download" data-tooltip-placement="left" class="flex justify-center items-center w-[52px] h-[52px] text-body hover:text-heading bg-neutral-primary-soft rounded-full border border-default shadow-xs hover:bg-neutral-secondary-medium hover:border-default-medium focus:ring-4 focus:ring-neutral-secondary-soft focus:outline-none">
+              <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 13V4M7 14H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-2m-1-5-4 5-4-5m9 8h.01"/></svg>
+              <span class="sr-only">Download</span>
+         </button>
+         <div id="tooltip-download" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark rounded-base shadow-xs opacity-0 tooltip">
+             Download
+             <div class="tooltip-arrow" data-popper-arrow></div>
+         </div>
+          <button type="button" data-tooltip-target="tooltip-copy" data-tooltip-placement="left" class="flex justify-center items-center w-[52px] h-[52px] text-body hover:text-heading bg-neutral-primary-soft rounded-full border border-default shadow-xs hover:bg-neutral-secondary-medium hover:border-default-medium focus:ring-4 focus:ring-neutral-secondary-soft focus:outline-none">
+               <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M14 4v3a1 1 0 0 1-1 1h-3m4 10v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h2m11-3v10a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V7.87a1 1 0 0 1 .24-.65l2.46-2.87a1 1 0 0 1 .76-.35H18a1 1 0 0 1 1 1Z"/></svg>
+              <span class="sr-only">Copy</span>
+          </button>
+          <div id="tooltip-copy" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark rounded-base shadow-xs opacity-0 tooltip">
+              Copy
+              <div class="tooltip-arrow" data-popper-arrow></div>
+          </div>
+      </div>
+      <button type="button" data-dial-toggle="speed-dial-menu-default" aria-controls="speed-dial-menu-default" aria-expanded="false" class="flex items-center justify-center text-white bg-brand rounded-full w-14 h-14 hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium focus:outline-none">
+          <svg class="w-5 h-5 transition-transform group-hover:rotate-45" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5"/></svg>
+         <span class="sr-only">Open actions menu</span>
+     </button>
+  </div>
+
+
+   <footer class="bg-neutral-primary-soft rounded-base shadow-xs border border-default m-4">
+       <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
+            <span class="text-sm text-body sm:text-center">© 2023 <a href="https://flowbite.com/" class="hover:underline">Flowbite™</a>. All Rights Reserved. </span>
+           <ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-body sm:mt-0">
+              <li>
+                 <a href="#" class="hover:underline me-4 md:me-6">About</a>
+              </li>
+              <li>
+                 <a href="#" class="hover:underline me-4 md:me-6">Privacy Policy</a>
+             </li>
+              <li>
+                 <a href="#" class="hover:underline me-4 md:me-6">Licensing</a>
+              </li>
+              <li>
+                 <a href="#" class="hover:underline">Contact</a>
+             </li>
+           </ul>
+      </div>
+        <p>made with &#10084;</p>
+        <p>
+        References:
+        <a href="https://flowbite.com/docs/forms/textarea/" class="underline">Source 1</a>
+        <a href="https://flowbite.com/docs/components/speed-dial/">Source 2</a>
+        <a href="https://flowbite.com/docs/components/jumbotron/">Source 3</a>
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+</body>
+</html>
